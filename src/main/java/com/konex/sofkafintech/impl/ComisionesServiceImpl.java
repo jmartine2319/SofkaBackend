@@ -100,7 +100,8 @@ public class ComisionesServiceImpl implements IComisionesService {
                 .map(entity ->
                         comisionesMapper.toComisionesResponse(
                                 entity,
-                                comisionCalculo.obtenerPorcentaje(entity.getMonto())
+                                comisionCalculo.obtenerPorcentaje(entity.getMonto()),
+                                comisionCalculo.obtenerValorPorcentaje(entity.getMonto())
                         )
                 )
                 .collectList();
@@ -123,7 +124,8 @@ public class ComisionesServiceImpl implements IComisionesService {
                 .map(entity ->
                         comisionesMapper.toComisionesResponse(
                                 entity,
-                                comisionCalculo.obtenerPorcentaje(entity.getMonto())
+                                comisionCalculo.obtenerPorcentaje(entity.getMonto()),
+                                comisionCalculo.obtenerValorPorcentaje(entity.getMonto())
                         )
                 )
                 .collectList();

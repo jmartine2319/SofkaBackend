@@ -1,6 +1,5 @@
 package com.konex.sofkafintech.dto;
 
-import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 

@@ -9,6 +9,8 @@ import lombok.RequiredArgsConstructor;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 /**
  * Clase mapper de comisiones transaccion
  */
@@ -33,14 +35,17 @@ public class ComisionesMapper {
      * Metodo para generar la peticion de respuesta del calculo comision
      * @param entity entidad obtenida de la consulta
      * @param porcentaje porcentaje utilizado para el calculo
+     * @param montoCalculado monto calculado con el porcentaje que le aplica
      * @return Dto convertido
      */
     public ComisionesResponse toComisionesResponse(
             TransaccionesEntitie entity,
-            String porcentaje
+            String porcentaje,
+            BigDecimal montoCalculado
     ) {
         ComisionesResponse response = modelMapper.map(entity, ComisionesResponse.class);
         response.setPorcentaje(porcentaje);
+        response.setMontoCalculado(montoCalculado);
         return response;
     }
 }

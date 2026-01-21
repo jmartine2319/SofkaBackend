@@ -104,7 +104,7 @@ public class ComisionesServiceImplTests {
         entitie.setMonto(new BigDecimal(15000));
 
         when(transaccionRepository.findAll()).thenReturn(Flux.just(entitie));
-        when(comisionesMapper.toComisionesResponse(any(), any()))
+        when(comisionesMapper.toComisionesResponse(any(), any(), any()))
                 .thenReturn(new ComisionesResponse());
 
         StepVerifier.create(comisionesService.consultarComisiones())

@@ -10,4 +10,5 @@ public class ComisionesResponse {
     private BigDecimal monto;
     private String fecha;
     private String porcentaje;
+    private BigDecimal montoCalculado;
 }
